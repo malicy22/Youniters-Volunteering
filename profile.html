@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Profil – Youniters</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google font for elegant style -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Playfair Display', serif;
+    }
+    .stars {
+      color: gold;
+      font-size: 18px;
+    }
+    .comment {
+      margin-bottom: 5px;
+      font-style: italic;
+      color: #333;
+    }
+    .total-row {
+      font-weight: bold;
+      background-color: #f3f3f3;
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: #2b7cff;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #1d5dd8;
+    }
+
+    /* Certificate design */
+    #certificateTemplate {
+      width: 210mm;
+      height: 297mm;
+      background: linear-gradient(180deg, #fdfdfd, #f3f8ff);
+      padding: 50px;
+      box-sizing: border-box;
+      font-family: 'Playfair Display', serif;
+      position: relative;
+      display: none;
+    }
+    .certificate-border {
+      border: 10px double #2b7cff;
+      padding: 40px;
+      height: 100%;
+      position: relative;
+    }
+    .certificate-title {
+      text-align: center;
+      font-size: 34px;
+      color: #2b7cff;
+      margin-top: 40px;
+    }
+    .certificate-body {
+      text-align: center;
+      font-size: 16px;
+      margin-top: 30px;
+      line-height: 1.6;
+      color: #333;
+    }
+    .certificate-name {
+      text-align: center;
+      font-size: 28px;
+      color: #111;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .certificate-footer {
+      position: absolute;
+      bottom: 100px;
+      left: 60px;
+      font-size: 14px;
+      color: #333;
+    }
+    .certificate-logo {
+      position: absolute;
+      bottom: 40px;
+      right: 50px;
+      width: 100px;
+      opacity: 0.9;
+    }
+    .top-bar,
+    .bottom-bar {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 20px;
+      background: #2b7cff;
+    }
+    .top-bar { top: 0; }
+    .bottom-bar { bottom: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="main-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="offers.html">Offres</a></li>
+        <li><a href="profile.html" class="active">Mon Profil</a></li>
+        <li><a href="about.html">À propos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Back button -->
+  <div class="back-home">
+    <a href="index.html" class="btn btn-outline">← Retour à l'accueil</a>
+  </div>
+
+  <main class="profile-page">
+
+    <!-- Personal Info -->
+    <section class="profile-section personal-info">
+      <h2>Informations personnelles</h2>
+      <div class="info-bar">
+        <p><strong>Nom :</strong> Mouna El Youssoufi</p>
+        <p><strong>Email :</strong> mouna@example.com</p>
+        <p><strong>Téléphone :</strong> +212 600 123 456</p>
+      </div>
+    </section>
+
+    <!-- Volunteering Info -->
+    <section class="profile-section volunteering-info">
+      <h2>Informations sur le bénévolat</h2>
+
+      <table class="volunteering-table" id="volunteeringTable">
+        <thead>
+          <tr>
+            <th>Organisation / Hôpital</th>
+            <th>Lieu</th>
+            <th>Heures de bénévolat</th>
+            <th>Commentaires / Évaluation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Association Al Amal – Atelier d’enseignement</td>
+            <td>Rabat</td>
+            <td>14</td>
+            <td>
+              <p class="comment">Mouna a fait preuve d’une grande patience et d’un réel sens pédagogique avec les enfants. Sa présence a beaucoup aidé lors des ateliers.</p>
+              <span class="stars">★ ★ ★ ★ ★</span>
+            </td>
+          </tr>
+          <tr>
+            <td>Green Future – Nettoyage environnemental</td>
+            <td>Kenitra</td>
+            <td>6</td>
+            <td>
+              <p class="comment">Très motivée et impliquée dans toutes les activités. Elle a su encourager les autres bénévoles par son énergie positive.</p>
+              <span class="stars">★ ★ ★ ★ ☆</span>
+            </td>
+          </tr>
+          <tr>
+            <td>Association Espoir – Accompagnement scolaire</td>
+            <td>Rabat</td>
+            <td>15</td>
+            <td>
+              <p class="comment">Excellente capacité d’écoute et d’adaptation aux besoins des élèves. Son engagement a eu un impact très positif.</p>
+              <span class="stars">★ ★ ★ ★ ★</span>
+            </td>
+          </tr>
+          <tr>
+            <td>Association Main dans la Main – Animation culturelle</td>
+            <td>Salé</td>
+            <td>15</td>
+            <td>
+              <p class="comment">Mouna a apporté beaucoup de créativité dans les animations culturelles. Très bon esprit d’équipe et attitude exemplaire.</p>
+              <span class="stars">★ ★ ★ ★ ★</span>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="2" style="text-align:right;">Total des heures :</td>
+            <td id="totalHours"></td>
+            <td>
+              <button id="certButton" class="btn btn-primary" disabled>Obtenir certificat</button>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+
+  <!-- Certificate Template (hidden until generated) -->
+  <div id="certificateTemplate">
+    <div class="certificate-border">
+      <div class="top-bar"></div>
+      <h1 class="certificate-title">Certificat de Bénévolat</h1>
+      <p class="certificate-body">Ce certificat est décerné à</p>
+      <h2 class="certificate-name" id="certName">Mouna El Youssoufi</h2>
+      <p class="certificate-body">
+        pour avoir accompli un total de <strong><span id="certHours">50</span></strong> heures de bénévolat<br>
+        au sein de l’association <strong>Sufara’ al-Khayr</strong>.<br><br>
+        Félicitations pour son dévouement, son sens de la solidarité et son impact positif.
+      </p>
+      <div class="certificate-footer">
+        Fait à Rabat, le <span id="certDate"></span><br><br>
+        Signature : ______________________
+      </div>
+      <img src="images/logo3.png" alt="Logo" class="certificate-logo">
+      <div class="bottom-bar"></div>
+    </div>
+  </div>
+
+  
+
+    <!-- jsPDF library for generating PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    // Calculate total hours
+    const rows = document.querySelectorAll("#volunteeringTable tbody tr");
+    let total = 0;
+    rows.forEach(row => {
+      const hours = parseInt(row.cells[2].innerText);
+      total += hours;
+    });
+    document.getElementById("totalHours").innerText = total;
+
+    const certButton = document.getElementById("certButton");
+
+    // Enable certificate button if total ≥ 50
+    if (total >= 50) {
+      certButton.disabled = false;
+    }
+
+    // Generate certificate with design
+    certButton.addEventListener("click", async () => {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({
+        orientation: "landscape",
+        unit: "pt",
+        format: [842, 595] // landscape A4
+      });
+
+      const width = doc.internal.pageSize.getWidth();
+      const height = doc.internal.pageSize.getHeight();
+
+      // Add gradient border
+      const gradient = doc.context2d.createLinearGradient(0, 0, width, 0);
+      gradient.addColorStop(0, "#0066ff");
+      gradient.addColorStop(1, "#00a86b");
+      doc.context2d.strokeStyle = gradient;
+      doc.context2d.lineWidth = 10;
+      doc.context2d.strokeRect(25, 25, width - 50, height - 50);
+
+      // Title
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(36);
+      doc.setTextColor("#0066ff");
+      doc.text("CERTIFICAT DE BÉNÉVOLAT", width / 2, 120, { align: "center" });
+
+      // Subtitle
+      doc.setFont("helvetica", "italic");
+      doc.setFontSize(16);
+      doc.setTextColor("#333");
+      doc.text("Décerné à", width / 2, 170, { align: "center" });
+
+      // Name
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(26);
+      doc.setTextColor("black");
+      doc.text("Mouna El Youssoufi", width / 2, 210, { align: "center" });
+
+      // Body text
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(14);
+      const text = 
+        "En reconnaissance de son engagement exceptionnel et de sa contribution bénévole au sein de plusieurs associations, totalisant " + total + " heures de service.";
+      doc.text(text, width / 2, 260, { align: "center", maxWidth: 600 });
+
+      doc.text("Nous la félicitons pour son dévouement, son empathie et son esprit de solidarité.", width / 2, 300, { align: "center", maxWidth: 600 });
+
+      // Date and signature
+      doc.setFontSize(12);
+      doc.text("Fait à Rabat, le " + new Date().toLocaleDateString("fr-FR"), width / 2, 400, { align: "center" });
+
+      
+
+      // Add your logo (replace 'logo.png' with your real path)
+      const logo = new Image();
+      logo.src = "images/logo3.png"; // your logo file
+      logo.onload = () => {
+        doc.addImage(logo, "PNG", width - 160, height - 120, 120, 80);
+        doc.save("Certificat_Bénévolat.pdf");
+      };
+    });
+  </script>
+
+
+</body>
+</html>

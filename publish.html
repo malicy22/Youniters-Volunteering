@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Publier une opportunité</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mycontainer">
+
+  <main class="publish-page">
+    <div class="publish-card">
+      <h1>Publier une opportunité</h1>
+      <p class="subtitle">Que vous soyez un hôpital ou une organisation, publiez votre besoin en quelques secondes.</p>
+
+      <div class="type-selector">
+        <label for="publisherType">Vous êtes :</label>
+        <select id="publisherType">
+          <option value="" disabled selected>Choisissez...</option>
+          <option value="hospital">Hôpital / Don de sang</option>
+          <option value="organization">Organisation / Association</option>
+        </select>
+      </div>
+
+      <!-- Hospital form -->
+      <form id="hospitalForm" class="publish-form hidden">
+        <input type="text" placeholder="Nom de l’hôpital" required>
+        <input type="text" placeholder="Groupe sanguin requis" required>
+        <input type="text" placeholder="Lieu" required>
+        <input type="date" placeholder="Date" required>
+        <input type="text" placeholder="Contact" required>
+        <button type="submit">Publier</button>
+      </form>
+
+      <!-- Organization form -->
+      <form id="organizationForm" class="publish-form hidden">
+        <input type="text" placeholder="Nom de l’organisation" required>
+        <input type="number" placeholder="Nombre de bénévoles requis" required>
+        <input type="text" placeholder="Compétences requises" required>
+        <input type="text" placeholder="Durée" required>
+        <input type="text" placeholder="Lieu" required>
+        <input type="text" placeholder="Contact" required>
+        <button type="submit">Publier</button>
+      </form>
+
+      <div class="back-home">
+        <a href="index.html" class="btn">⬅ Retour à l’accueil</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const publisherType = document.getElementById('publisherType');
+    const hospitalForm = document.getElementById('hospitalForm');
+    const organizationForm = document.getElementById('organizationForm');
+
+    publisherType.addEventListener('change', () => {
+      if (publisherType.value === 'hospital') {
+        hospitalForm.classList.remove('hidden');
+        organizationForm.classList.add('hidden');
+      } else if (publisherType.value === 'organization') {
+        organizationForm.classList.remove('hidden');
+        hospitalForm.classList.add('hidden');
+      } else {
+        hospitalForm.classList.add('hidden');
+        organizationForm.classList.add('hidden');
+      }
+    });
+  </script>
+</div>
+</body>
+</html>
